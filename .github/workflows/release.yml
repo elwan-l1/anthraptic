@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check the tag matches plugin.json
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match version $version in .claude-plugin/plugin.json"
+            exit 1
+          fi
+
+      - name: Build for Apple Silicon and Intel
+        run: |
+          set -euo pipefail
+          make build
+          lipo -archs bin/anthraptic | grep -q arm64
+          lipo -archs bin/anthraptic | grep -q x86_64
+
+      - name: Check the program runs
+        run: bin/anthraptic list
+
+      - name: Publish the program and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd bin
+          shasum -a 256 anthraptic > anthraptic.sha256
+          gh release create "$GITHUB_REF_NAME" anthraptic anthraptic.sha256 \
+            --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
