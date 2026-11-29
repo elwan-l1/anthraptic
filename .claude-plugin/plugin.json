@@ -1,0 +1,56 @@
+{
+  "name": "anthraptic",
+  "displayName": "Anthraptic",
+  "version": "0.1.0",
+  "description": "Feel Claude on your MacBook trackpad: a vibration when Claude Code needs you, finishes, or stops on an error.",
+  "author": { "name": "Elwan Mayencourt", "url": "https://github.com/elwan-l1" },
+  "repository": "https://github.com/elwan-l1/anthraptic",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": ["haptics", "trackpad", "notifications", "macos", "hooks"],
+  "userConfig": {
+    "vibration": {
+      "type": "string",
+      "title": "Vibration",
+      "description": "The vibration every event plays, unless an event below picks its own",
+      "options": ["swell", "phone", "knock-knock", "triplets", "ramp-up", "ramp-down", "long-buzz", "slow-clicks", "bounce", "drumroll"],
+      "default": "swell"
+    },
+    "strength": {
+      "type": "number",
+      "title": "Strength",
+      "description": "How strong every vibration is, from 0 (off) to 1",
+      "default": 0.85,
+      "min": 0,
+      "max": 1
+    },
+    "permission": {
+      "type": "string",
+      "title": "When Claude needs you",
+      "description": "A permission prompt, or a tool asking you a question. \"same\" plays the vibration above",
+      "options": ["same", "off", "swell", "phone", "knock-knock", "triplets", "ramp-up", "ramp-down", "long-buzz", "slow-clicks", "bounce", "drumroll"],
+      "default": "same"
+    },
+    "done": {
+      "type": "string",
+      "title": "When Claude finishes",
+      "description": "Claude finished its turn. \"same\" plays the vibration above",
+      "options": ["same", "off", "swell", "phone", "knock-knock", "triplets", "ramp-up", "ramp-down", "long-buzz", "slow-clicks", "bounce", "drumroll"],
+      "default": "same"
+    },
+    "error": {
+      "type": "string",
+      "title": "When Claude stops on an error",
+      "description": "The turn ended on an API error instead of finishing. \"same\" plays the vibration above",
+      "options": ["same", "off", "swell", "phone", "knock-knock", "triplets", "ramp-up", "ramp-down", "long-buzz", "slow-clicks", "bounce", "drumroll"],
+      "default": "same"
+    },
+    "subagent": {
+      "type": "string",
+      "title": "When a subagent finishes",
+      "description": "Can be frequent, so it is off by default",
+      "options": ["off", "same", "swell", "phone", "knock-knock", "triplets", "ramp-up", "ramp-down", "long-buzz", "slow-clicks", "bounce", "drumroll"],
+      "default": "off"
+    }
+  }
+}

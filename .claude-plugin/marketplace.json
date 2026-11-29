@@ -1,0 +1,15 @@
+{
+  "name": "anthraptic",
+  "owner": {
+    "name": "Elwan Mayencourt",
+    "url": "https://github.com/elwan-l1"
+  },
+  "description": "Feel Claude on your MacBook trackpad.",
+  "plugins": [
+    {
+      "name": "anthraptic",
+      "source": "./",
+      "description": "Feel Claude on your MacBook trackpad: a vibration when Claude Code needs you, finishes, or stops on an error."
+    }
+  ]
+}
