@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check the hook script and the plugin files
+        run: |
+          set -euo pipefail
+          sh -n hooks/play.sh
+          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python3 -m json.tool hooks/hooks.json > /dev/null
+
+      - name: Build for Apple Silicon and Intel
+        run: |
+          set -euo pipefail
+          make build
+          lipo -archs bin/anthraptic | grep -q arm64
+          lipo -archs bin/anthraptic | grep -q x86_64
+
+      - name: Check the program runs
+        run: bin/anthraptic list
