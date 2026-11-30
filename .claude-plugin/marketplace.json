@@ -9,7 +9,7 @@
     {
       "name": "anthraptic",
       "source": "./",
-      "description": "Feel Claude on your MacBook trackpad: a vibration when Claude Code needs you, finishes, or stops on an error."
+      "description": "Feel Claude on your MacBook trackpad: a vibration when Claude Code needs you, finishes or stops on an error."
     }
   ]
 }

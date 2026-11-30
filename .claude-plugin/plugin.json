@@ -2,11 +2,11 @@
   "name": "anthraptic",
   "displayName": "Anthraptic",
   "version": "0.1.0",
-  "description": "Feel Claude on your MacBook trackpad: a vibration when Claude Code needs you, finishes, or stops on an error.",
+  "description": "Feel Claude on your MacBook trackpad: a vibration when Claude Code needs you, finishes or stops on an error.",
   "author": { "name": "Elwan Mayencourt", "url": "https://github.com/elwan-l1" },
   "repository": "https://github.com/elwan-l1/anthraptic",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./.claude-plugin/icon.svg",
   "keywords": ["haptics", "trackpad", "notifications", "macos", "hooks"],
   "userConfig": {
     "vibration": {
@@ -27,7 +27,7 @@
     "permission": {
       "type": "string",
       "title": "When Claude needs you",
-      "description": "A permission prompt, or a tool asking you a question. \"same\" plays the vibration above",
+      "description": "A permission prompt or a tool asking you a question. \"same\" plays the vibration above",
       "options": ["same", "off", "swell", "phone", "knock-knock", "triplets", "ramp-up", "ramp-down", "long-buzz", "slow-clicks", "bounce", "drumroll"],
       "default": "same"
     },
